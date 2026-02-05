@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | A & A Naturals</title>
+  <link rel="stylesheet" href="home.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body onload="welcomeUser(); showDate(); startOffers();">
+
+  <!-- HEADER -->
+  <header class="main-header">
+    <div class="top-bar">
+      <div class="logo">
+        <img src="tlogo.png" alt="A&A Naturals Logo">
+        <span>A & A Naturals</span>
+      </div>
+      <div class="user-actions">
+        <a href="login.html">LOGIN</a>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <ul>
+        <li><a href="haircare.html">ORGANIC HAIRCARE</a></li>
+        <li><a href="#">ORGANIC BABYCARE</a></li>
+        <li><a href="organicsoaps.html">ORGANIC SOAPS</a></li>
+        <li><a href="#">PROMOTIONS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main class="hero-section">
+    <div class="hero-content">
+      <h1>Be<br>Yourself.</h1>
+      <a href="haircare.html" class="btn animated-btn">VISIT OUR STORE</a>
+    </div>
+  </main>
+
+  <!-- INFO SECTION -->
+  <center>
+    <section class="info-section" style="text-align:center; margin: 40px;">
+      <h2 id="welcomeMessage" style="color:#2e7d32; font-size:20px; margin-bottom:10px;">
+         Loading welcome message...
+      </h2>
+
+      <div id="todayDate" style="font-size:16px; color:#555; margin-bottom:15px;"></div>
+
+      <div id="offer" style="font-size:18px; color:#2e7d32; margin:15px auto; background:#e8f5e9; padding:12px; border-radius:8px; width:60%; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+        Loading offers...
+      </div>
+
+      <button class="animated-btn" onclick="stopOffers()" style="background-color:#4CAF50; color:white; padding:10px 18px; border:none; border-radius:8px; cursor:pointer; font-size:16px; margin:5px;">
+        Stop Offers
+      </button>
+
+      <button class="animated-btn" onclick="showBenefits()" style="background-color:#4CAF50; color:white; padding:10px 18px; border:none; border-radius:8px; cursor:pointer; font-size:16px; margin:5px;">
+        Why Choose Us?
+      </button>
+
+      <div id="benefits" style="margin-top:20px; font-size:16px; color:#2e7d32;"></div>
+    </section>
+  </center>
+
+  <!-- PRODUCT INFO (hidden initially) -->
+  <div id="productInfo" style="display:none; text-align:center; margin:20px; font-size:16px; color:#2e7d32;"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Now | A & A Naturals</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family:  serif;
+      overflow-x: hidden; 
+      color: #333;
+      background-color: #f5edd7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Header */
+    .main-header {
+      width: 100%;
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      top: 0;
+      z-index: 1000;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #232323;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+    }
+
+    .user-actions a {
+      margin-left: 15px;
+      color: #92985a;
+      font-size: 0.9em;
+    }
+
+    /* Navigation */
+    .main-nav {
+      display: flex;
+      justify-content: flex-start; /* left align navbar */
+      align-items: center;
+      background: #fff;
+      font-weight: bold; 
+    }
+
+    .main-nav ul {
+      display: flex;
+      flex-wrap: wrap;    
+      gap: 25px; /* slightly bigger gap */
+      justify-content: flex-start; /* left align nav items */
+      padding: 10px 40px;
+      margin: 0;
+      font-size: 1.1em; /* +1 font size */
+    }
+
+    .main-nav li {
+      font-size: inherit;
+      font-weight: 500;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .main-nav li:hover a {
+      color: #000;
+    }
+
+
+    /* Main content */
+    main {
+      padding: 30px 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      color: #4CAF50;
+      font-size: 32px;
+      margin-top: 20px;
+      text-align: center; 
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 30px;
+      font-weight: bold; 
+      text-align: center; 
+    }
+
+    form {
+      background: #fff;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+
+    .input-box {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #4CAF50;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    input, textarea {
+      width: 95%;
+      padding: 14px;
+      border: 1px solid #c6e8d8;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #333;
+    }
+    select{
+          width: 100%;
+      padding: 14px;
+      border: 1px solid #c6e8d8;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #333;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      background: #4CAF50;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4CAF50;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 20px;
+      }
+
+      .logo img {
+        height: 45px;
+      }
+
+      
+
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="top-bar">
+      <div class="logo">
+        <img src="tlogo.png" alt="A&A Naturals Logo">
+        <span>A & A Naturals</span>
+      </div>
+      <div class="user-actions">
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <ul>
+        <li><a href="haircare.html" class="active">Organic Haircare</a></li>
+        <li><a href="#">Organic Babycare</a></li>
+        <li><a href="organicsoaps.html">Organic Soaps</a></li>
+        <li><a href="#">Promotions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Place Your Order</h2>
+    <p>Fill in your details and we’ll process your order quickly.</p>
+
+    <form action="insertOrder.php" method="POST">
+      <div class="input-box">
+        <label>Full Name *</label>
+        <input type="text" name="customer_name" required>
+      </div>
+
+      <div class="input-box">
+        <label>Email Address *</label>
+        <input type="email" name="email" required>
+      </div>
+
+      <div class="input-box">
+        <label>Select Product *</label>
+        <select name="product_name" required>
+          <option value="Olive Soap">Olive Soap — Rs 1400</option>
+          <option value="Buds n Berries Shampoo">Buds n Berries Shampoo — Rs 750</option>
+          <option value="Chamomile Rose">Chamomile Rose — Rs 950</option>
+        </select>
+      </div>
+
+      <div class="input-box">
+        <label>Quantity *</label>
+        <input type="number" name="numOfProducts" min="1" required>
+      </div>
+
+      <div class="input-box">
+        <label>Message (optional)</label>
+        <textarea name="message" rows="4"></textarea>
+      </div>
+
+      <button type="submit">Submit Order</button>
+    </form>
+  </main>
+
+</body>
+</html>

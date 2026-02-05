@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Soaps | A & A Naturals</title>
+  <link rel="stylesheet" href="organicsoaps.css">
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header">
+    <div class="top-bar">
+      <div class="logo">
+        <img src="tlogo.png" alt="A&A Naturals Logo">
+        <span>A & A Naturals</span>
+      </div>
+
+      <div class="user-actions">
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <ul>
+        <li><a href="haircare.html">Organic Haircare</a></li>
+        <li><a href="#">Organic Babycare</a></li>
+        <li><a href="organicsoaps.html" class="active">Organic Soaps</a></li>
+        <li><a href="promotions.html">Promotions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN SECTION -->
+  <main class="hero-section" style="text-align:center;">
+
+    <h2 style="color:#2e7d32; margin-top:30px;"> Our 100% Organic Soap Collection</h2>
+
+    <div class="products-wrapper">
+
+      <!-- SOAP 1 -->
+      <div class="product-container">
+        <img src="4.jpg" alt="Olive Soap">
+        <p><strong>Olive Soap</strong></p>
+        <p>Rs 1400/-</p>
+
+        <button class="btn-view"
+          onclick="showProductDetails('Olive Soap', 1400)">
+          View Details
+        </button>
+      </div>
+
+      <!-- SOAP 2 -->
+      <div class="product-container">
+        <img src="soap1.jpg" alt="Goat Milk Soap">
+        <p><strong>Goat Milk Soap</strong></p>
+        <p>Rs 1100/-</p>
+
+        <button class="btn-view"
+          onclick="showProductDetails('Goat Milk Soap', 1100)">
+          View Details
+        </button>
+      </div>
+
+      <!-- SOAP 3 -->
+      <div class="product-container">
+        <img src="soap2.jpg" alt="Charcoal Detox Soap">
+        <p><strong>Charcoal Detox Soap</strong></p>
+        <p>Rs 950/-</p>
+
+        <button class="btn-view"
+          onclick="showProductDetails('Charcoal Detox Soap', 950)">
+          View Details
+        </button>
+      </div>
+
+    </div>
+
+
+    <a href="ordernow.html">
+      <button class="animated-btn" 
+      style="margin-top:30px; padding:12px 20px; background:#4CAF50; color:white; border:none; border-radius:8px; cursor:pointer;">
+        Order Now
+      </button>
+    </a>
+
+
+  </main>
+
+</body>
+</html>

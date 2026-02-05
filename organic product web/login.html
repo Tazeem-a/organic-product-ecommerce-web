@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | A & A Naturals</title>
+  <link rel="stylesheet" href="login.css">
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <style>
+    /* Modal Styles */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 1000; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%;
+      overflow: auto; 
+      background-color: rgba(0,0,0,0.6); 
+    }
+    .modal-content {
+      background-color: #fefefe;
+      margin: 10% auto;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .close-btn {
+      color: #f1e4c1;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close-btn:hover { color: black; }
+    .modal input { margin-bottom: 10px; padding: 10px; width: 100%; border-radius: 5px; border:1px solid #ccc; }
+    .modal button { padding: 10px; width: 100%; background-color: #f1e4c1; color: black; border:none; border-radius:5px; cursor:pointer; font-size:16px; }
+    .modal button:hover { background-color:#fff; }
+    .message-area { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="form-container">
+      <h2>Login</h2>
+      <p>Enter your details</p>
+
+      <form id="loginForm" onsubmit="return validateLoginForm()">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <button type="submit">Login</button>
+      </form>
+
+      <div id="loginMessage" class="message-area"></div>
+    </div>
+
+    <div class="overlay">
+      <h2>Hello, Friend!</h2>
+      <p>Register with your personal details to use all site features</p>
+      <button id="signupBtn" >Sign Up</button>
+      <div id="signupMessage" class="message-area"></div>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeSignupModal()">&times;</span>
+      <h2>Sign Up</h2><br>
+      <form id="signupForm" method="POST" action="register.php" onsubmit="return validateSignupForm()">
+        <input type="text" name="name" id="regName" placeholder="Full Name">
+        <input type="email" name="email" id="regEmail" placeholder="Email">
+        <input type="password" name="password" id="regPassword" placeholder="Password">
+        <input type="password" name="confirm_password" id="regConfirmPassword" placeholder="Confirm Password"><br><br>
+        <button type="submit">Register</button>
+      </form>
+      <div id="signupMessageModal" class="message-area"></div>
+    </div>
+  </div>
+
+  <script>
+    
+    // Login Validation & Redirect
+  
+    function validateLoginForm() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const messageDiv = document.getElementById("loginMessage");
+
+      if (!email || !password) {
+        messageDiv.innerText = "Please fill out all fields!";
+        messageDiv.style.color = "red";
+        return false;
+      }
+
+      // Redirect instantly to home.html
+      window.location.href = "home.html";
+      return false; // prevent default form submission
+    }
+
+   
+    // Signup Modal Functions
+
+    const modal = document.getElementById("signupModal");
+    const btn = document.getElementById("signupBtn");
+
+    btn.onclick = function() {
+      modal.style.display = "block";
+    }
+
+    function closeSignupModal() {
+      modal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+
+    // Signup Form Validation
+    
+    function validateSignupForm() {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value.trim();
+      const confirm = document.getElementById("regConfirmPassword").value.trim();
+      const msgDiv = document.getElementById("signupMessageModal");
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !password || !confirm) {
+        msgDiv.innerText = "Please fill all fields!";
+        msgDiv.style.color = "red";
+        return false;
+      }
+      if (!emailPattern.test(email)) {
+        msgDiv.innerText = "Please enter a valid email!";
+        msgDiv.style.color = "orange";
+        return false;
+      }
+      if (password.length < 6) {
+        msgDiv.innerText = "Password must be at least 6 characters!";
+        msgDiv.style.color = "orange";
+        return false;
+      }
+      if (password !== confirm) {
+        msgDiv.innerText = "Passwords do not match!";
+        msgDiv.style.color = "orange";
+        return false;
+      }
+
+      // Form will submit to register.php (PHP handles DB insertion)
+      return true;
+    }
+  </script>
+</body>
+</html>

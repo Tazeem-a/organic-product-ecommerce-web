@@ -1,0 +1,125 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #fdfaf5; /* beige */
+  color: #3b2f2f; /* brown */
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ccb9a1; 
+  padding: 10px 20px;
+  border-bottom: 3px solid #6b8e23; 
+}
+
+.logo img {
+  width: 50px;
+  vertical-align: middle;
+}
+
+.logo span {
+  font-weight: bold;
+  margin-left: 10px;
+  color: #2e3d29; 
+}
+
+nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #2e3d29;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  background: #6b8e23; /* green hover */
+  color: white;
+}
+
+/* Intro */
+.intro {
+  padding: 20px;
+  text-align: center;
+  background: #ede3d6;
+  border-left: 5px solid #6b8e23; /* green border accent */
+}/* Slider */
+.slider {
+  width: 80%;
+  max-width: 600px;
+  margin: 20px auto;
+  overflow: hidden;
+  border: 3px solid #6b8e23;  /* green border */
+  border-radius: 10px;
+}
+/* Section for gallery */
+section {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 20px auto;
+  max-width: 900px;
+}
+
+/* Each container */
+section div {
+  width: 200px;
+  text-align: center;
+  border: 2px solid #6b8e23;  /* green */
+  border-radius: 10px;
+  padding: 10px;
+  background: #fdfaf5;  /* beige */
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Images */
+section div img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Text under image */
+section div p {
+  margin-top: 8px;
+  font-weight: bold;
+  color: #3b2f2f; /* brown */
+}
+
+
+/* Headings */
+h2 {
+  text-align: center;
+  color: #6b8e23; /* green headings */
+}
+
+/* Table */
+table {
+  margin: 20px auto;
+  border-collapse: collapse;
+  width: 70%;
+}
+
+table, th, td {
+  border: 1px solid #2e3d29;
+  padding: 10px;
+}
+
+th {
+  background-color: #6b8e23; /* green header */
+  color: white;
+}
+
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #d9c2a3;
+  color: #2e3d29;
+  margin-top: 20px;
+  border-top: 3px solid #6b8e23; /* green top border */
+}

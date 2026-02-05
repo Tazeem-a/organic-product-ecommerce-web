@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hair Products | A & A Naturals</title>
+  <link rel="stylesheet" href="haircare.css">
+  
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="top-bar">
+      <div class="logo">
+        <img src="tlogo.png" alt="A&A Naturals Logo">
+        <span>A & A Naturals</span>
+      </div>
+      <div class="user-actions">
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <ul>
+        <li><a href="haircare.html" class="active">Organic Haircare</a></li>
+        <li><a href="#">Organic Babycare</a></li>
+        <li><a href="organicsoaps.html">Organic Soaps</a></li>
+        <li><a href="#">Promotions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="hero-section" style="text-align:center; margin-top: 30px;">
+    <h2 style="color:#2e7d32;"> Our Organic Haircare Range</h2>
+<!-- Video Popup -->
+<div 
+  id="videoPopup" 
+  style="display:flex; justify-content:center; align-items:center; position:fixed;
+   top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1000;"
+>
+  <div 
+    style="position:relative; width:40%; max-width:600px; max-height:80%; background:#000; border-radius:10px; overflow:hidden; display:flex; flex-direction:column;"
+  >
+    <video 
+      id="popupVideo" 
+      width="100%" 
+      style="max-height:calc(80vh - 40px); object-fit:contain;" 
+      controls 
+      autoplay
+    >
+      <source src="p.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <button 
+      id="closeVideo" 
+      style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:24px; color:white; cursor:pointer;"
+    >
+       ✖
+    </button>
+
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+$(document).ready(function() {
+
+  $("#videoPopup").fadeIn();
+
+  $("#closeVideo").click(function() {
+    $("#popupVideo")[0].pause();
+    $("#videoPopup").fadeOut();
+  });
+});
+</script>
+
+    <div class="products-wrapper" style="display:flex; justify-content:center; flex-wrap:wrap; gap:30px; margin-top:25px;">
+      <div class="product-container" style="border:1px solid #ccc; padding:15px; border-radius:12px; width:200px; background:#f8fff8; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+        <img src="h.jpg" alt="Herbal  Shampoo" style="width:100%; border-radius:10px;">
+        <p><strong>Herbal  Shampoo</strong></p>
+        <p>Rs 1400/-</p>
+        <button 
+          class="animated-btn"
+          onclick="showProductDetails('Herbal  Shampoo ', 1400)" 
+          style="background-color:#4CAF50; color:white; border:none; padding:8px 15px; border-radius:8px; cursor:pointer;">
+          View Details
+        </button>
+      </div>
+  
+      <div class="product-container" style="border:1px solid #ccc; padding:15px; border-radius:12px; width:200px; background:#f8fff8; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+        <img src="a.png" alt="Shampoo" style="width:100%; border-radius:10px;">
+        <p><strong>Bud n Berries Shampoo</strong></p>
+        <p>Rs 750/-</p>
+        <button 
+          class="animated-btn"
+          onclick="showProductDetails('Bud n Berries Shampoo', 750)" 
+          style="background-color:#4CAF50; color:white; border:none; padding:8px 15px; border-radius:8px; cursor:pointer;">
+          View Details
+        </button>
+      </div>
+    </div>
+
+    <div id="productInfo" style="margin-top:30px; font-size:18px; color:#2e7d32;"></div>
+
+   
+    <a href="ordernow.html">
+      <button class="animated-btn" 
+      style="margin-top:30px; padding:12px 20px; background:#4CAF50; color:white; border:none; border-radius:8px; cursor:pointer;">
+        Order Now
+      </button>
+    </a>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
